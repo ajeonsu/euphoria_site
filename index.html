@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Euphoria 池袋東口駅前店。透明感カラーとレイヤーカットが得意な美容室。Ryotaro指名予約可。池袋駅東口徒歩4分。">
+    <title>Euphoria 池袋東口駅前店 | 透明感カラー・レイヤーカット</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 
+         * DESIGN SYSTEM (Mobile First & Monochrome Chic)
+         */
+        :root {
+            /* Palette */
+            --color-bg: #FFFFFF;
+            --color-surface: #F9F9F9;
+            --color-surface-hover: #F2F2F2;
+            --color-text-main: #111111; /* Charcoal Black */
+            --color-text-sub: #555555;  /* Medium Gray */
+            --color-text-muted: #888888; /* Light Gray */
+            --color-border: #EAEAEA;
+            --color-accent: #111111;    /* Primary Black */
+            --color-white: #FFFFFF;
+            --color-footer-bg: #0B0B0B;
+            --color-focus: #555555;     /* Outline focus color */
+
+            /* Typography (Fluid Sizing) */
+            --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-serif: 'Shippori Mincho', serif;
+
+            --font-size-base: clamp(16px, 1rem + 0.2vw, 17px);
+            --font-size-h1: clamp(1.75rem, 5vw + 1rem, 2.75rem);
+            --font-size-h2: clamp(1.4rem, 4vw + 0.5rem, 2rem);
+            --font-size-h3: clamp(1.15rem, 2vw + 0.5rem, 1.4rem);
+            --font-size-small: clamp(0.8rem, 0.75rem + 0.2vw, 0.9rem);
+
+            /* Spacing */
+            --space-container: max(1.25rem, env(safe-area-inset-left)); 
+            --space-xs: 0.5rem;
+            --space-s: 1rem;
+            --space-m: 2rem;
+            --space-l: clamp(3.5rem, 10vh, 5rem);
+            --space-xl: clamp(5rem, 12vh, 8rem);
+
+            /* UI Elements */
+            --radius-s: 2px;
+            --radius-m: 6px;
+            --shadow-soft: 0 4px 20px rgba(0,0,0,0.03);
+            --header-height: 60px;
+        }
+
+        /* RESET & BASE */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text-main);
+            font-family: var(--font-sans);
+            font-size: var(--font-size-base);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 500;
+            line-height: 1.4;
+            letter-spacing: 0.03em;
+            color: var(--color-text-main);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            max-width: 65ch;
+            color: var(--color-text-sub);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s ease, color 0.3s ease;
+            touch-action: manipulation;
+        }
+
+        a:hover { opacity: 0.7; }
+
+        /* Focus Styles for Accessibility */
+        a:focus-visible, button:focus-visible, summary:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 2px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* LAYOUT UTILITIES */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 var(--space-container);
+        }
+
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: var(--space-s); }
+        .mb-2 { margin-bottom: var(--space-m); }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%; /* Mobile full width */
+            min-height: 52px; /* Large tap target */
+            padding: 0 2rem;
+            border-radius: var(--radius-s);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            border-color: var(--color-accent);
+        }
+        
+        .btn-primary:hover {
+            background-color: #333;
+            border-color: #333;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--color-text-main);
+            color: var(--color-text-main);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--color-text-main);
+            color: var(--color-white);
+        }
+
+        .btn-small {
+            min-height: 44px;
+            font-size: 0.8rem;
+            padding: 0 1.25rem;
+            width: auto;
+        }
+
+        /* ANNOUNCEMENT BAR */
+        .announcement-bar {
+            background-color: var(--color-text-main);
+            color: var(--color-white);
+            text-align: center;
+            padding: 8px var(--space-container);
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            /* Support notch */
+            padding-top: max(8px, env(safe-area-inset-top));
+        }
+
+        /* APP LAYOUT */
+        .app-layout {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* MOBILE HEADER */
+        .mobile-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--color-border);
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--space-container);
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        /* DESKTOP SIDEBAR */
+        .desktop-sidebar {
+            display: none; /* Hidden on mobile */
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            width: 100%;
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: var(--space-l) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .section-header {
+            margin-bottom: var(--space-m);
+        }
+
+        .section-title {
+            font-size: var(--font-size-h2);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 1px;
+            background-color: var(--color-text-main);
+            margin-top: 0.75rem;
+        }
+
+        /* HERO */
+        .hero {
+            padding-top: var(--space-m);
+            padding-bottom: var(--space-l);
+            background-color: var(--color-surface);
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-m);
+        }
+
+        .hero-text h1 {
+            font-size: var(--font-size-h1);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .hero-catch {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
+            display: block;
+        }
+
+        .hero-sub {
+            font-family: var(--font-serif);
+            color: var(--color-text-sub);
+            font-size: 1rem;
+            margin-bottom: var(--space-m);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-s);
+            margin-bottom: var(--space-m);
+        }
+
+        .hero-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .hero-card {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            padding: 1rem 0.5rem;
+            text-align: center;
+            font-size: 0.75rem;
+            aspect-ratio: 1/1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-text-sub);
+            transition: border-color 0.3s;
+        }
+        
+        /* CONCEPT */
+        .concept-text {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            line-height: 2.1;
+            color: var(--color-text-main);
+        }
+
+        /* REPRESENTATIVE */
+        .rep-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-m);
+        }
+
+        .rep-image-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/5;
+            background-color: #f0f0f0;
+            border-radius: var(--radius-s);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+        }
+
+        .rep-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .rep-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            font-weight: 700;
+            font-size: 1.5rem;
+            z-index: 0;
+        }
+        
+        .rep-img-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .rep-info h3 {
+            font-size: 1.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .rep-meta {
+            font-size: 0.9rem;
+            color: var(--color-text-sub);
+            margin-bottom: var(--space-s);
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .rep-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tag-chip {
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border: 1px solid var(--color-border);
+            background: var(--color-white);
+            border-radius: 100px;
+            color: var(--color-text-sub);
+        }
+
+        /* BENTO STRENGTHS */
+        .bento-grid {
+            display: grid;
+            gap: var(--space-s);
+            grid-template-columns: 1fr; /* Mobile Stack */
+        }
+
+        .bento-card {
+            background: var(--color-surface);
+            padding: 1.5rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-s);
+            transition: all 0.3s ease;
+        }
+        
+        .bento-card:hover {
+            background: var(--color-white);
+            border-color: #ddd;
+        }
+
+        .bento-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .bento-card p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+            color: var(--color-text-sub);
+        }
+
+        .bento-trust {
+            background-color: var(--color-text-main);
+            color: var(--color-white);
+        }
+        .bento-trust h3, .bento-trust p { color: var(--color-white); }
+
+        /* MENU */
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-m);
+        }
+
+        .menu-category {
+            font-size: 1.2rem;
+            border-bottom: 1px solid var(--color-text-main);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item {
+            background-color: var(--color-white);
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 2px;
+            font-weight: 500;
+        }
+
+        .badge-dark {
+            background-color: var(--color-text-main);
+            color: var(--color-white);
+        }
+        
+        .badge-outline {
+            border: 1px solid var(--color-text-main);
+            color: var(--color-text-main);
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .menu-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .menu-price {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .menu-note {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        /* FAQ */
+        details {
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: 0;
+        }
+
+        summary {
+            padding: 1.5rem 0;
+            cursor: pointer;
+            font-weight: 500;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker { display: none; }
+        
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-left: 1rem;
+            transition: transform 0.2s;
+        }
+
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-body {
+            padding-bottom: 1.5rem;
+            color: var(--color-text-sub);
+            font-size: 0.95rem;
+        }
+
+        /* ACCESS */
+        .access-card {
+            background-color: var(--color-surface);
+            padding: var(--space-m);
+            border: 1px solid var(--color-border);
+        }
+        
+        .access-row {
+            margin-bottom: 1.5rem;
+        }
+
+        .access-label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .access-val {
+            font-size: 1.05rem;
+            font-weight: 500;
+            display: block;
+        }
+
+        .access-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        /* CONTACT */
+        .contact-section {
+            text-align: center;
+            background-color: var(--color-surface);
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .email-link {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 1.5rem 0 2rem;
+            word-break: break-all;
+        }
+
+        /* FOOTER */
+        .site-footer {
+            width: 100%;
+            margin: 0;
+            padding: 64px 16px;
+            background: #0b0b0b;
+            color: #888;
+            font-size: 0.75rem;
+            line-height: 2;
+        }
+
+        .footer-inner {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .site-footer p {
+            margin: 0 !important;
+            padding: 0 !important;
+            text-align: center !important;
+            transform: none !important;
+            text-indent: 0 !important;
+        }
+
+        /* RESPONSIVE BREAKPOINTS */
+        
+        /* Tablet (min-width: 641px) */
+        @media (min-width: 641px) {
+            .hero-actions {
+                flex-direction: row;
+            }
+            
+            .rep-container {
+                flex-direction: row;
+                align-items: center;
+            }
+            .rep-image-wrapper {
+                flex: 1;
+                aspect-ratio: 3/4;
+            }
+            .rep-info {
+                flex: 1.5;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .access-card {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 2rem;
+            }
+            .access-info { flex: 1; }
+            .access-actions { flex: 1; }
+        }
+
+        /* Desktop (min-width: 1025px) */
+        @media (min-width: 1025px) {
+            .app-layout {
+                flex-direction: row;
+            }
+
+            .mobile-header {
+                display: none;
+            }
+
+            /* Desktop Sidebar */
+            .desktop-sidebar {
+                display: flex;
+                flex-direction: column;
+                width: 260px;
+                height: 100vh;
+                position: sticky;
+                top: 0;
+                background-color: var(--color-white);
+                border-right: 1px solid var(--color-border);
+                padding: 2rem;
+                overflow-y: auto;
+                flex-shrink: 0;
+            }
+
+            .sidebar-logo {
+                font-family: var(--font-serif);
+                font-size: 1.4rem;
+                font-weight: 700;
+                margin-bottom: 2rem;
+                line-height: 1.4;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 12px 0;
+                color: var(--color-text-sub);
+                font-size: 0.95rem;
+                border-bottom: 1px solid transparent;
+                transition: color 0.3s;
+            }
+            
+            .nav-link:hover {
+                color: var(--color-text-main);
+                padding-left: 4px;
+            }
+
+            .sidebar-cta {
+                margin-top: auto;
+            }
+
+            /* Main Content Adjustments */
+            .hero-grid {
+                flex-direction: row;
+                align-items: center;
+                gap: 4rem;
+            }
+            
+            .hero-text {
+                flex: 1.2;
+            }
+            
+            .hero-cards-wrapper {
+                flex: 1;
+            }
+
+            /* 4-col bento logic */
+            .bento-grid {
+                grid-template-columns: repeat(4, 1fr);
+                grid-template-rows: repeat(2, 180px);
+            }
+            /* 1,1,2,3 / 4,4,5,5 layout */
+            .bento-card:nth-child(1) { grid-column: span 2; }
+            .bento-card:nth-child(2) { grid-column: span 1; }
+            .bento-card:nth-child(3) { grid-column: span 1; }
+            .bento-card:nth-child(4) { grid-column: span 2; }
+            .bento-card:nth-child(5) { grid-column: span 2; }
+
+            .btn { width: auto; }
+        }
+
+        /* Scroll-triggered fade animation */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .scroll-fade.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement-bar">
+        池袋駅 東口 徒歩4分 / Hot Pepper予約可
+    </div>
+
+    <div class="app-layout">
+        
+        <!-- MOBILE HEADER -->
+        <header class="mobile-header">
+            <div class="logo">Euphoria</div>
+            <a href="https://beauty.hotpepper.jp/slnH000034897/" target="_blank" class="btn btn-primary btn-small">予約</a>
+        </header>
+
+        <!-- DESKTOP SIDEBAR -->
+        <aside class="desktop-sidebar">
+            <div class="sidebar-logo">
+                Euphoria<br>
+                <span style="font-size:0.9rem; font-weight:400; color:#666;">池袋東口駅前店</span>
+            </div>
+            <nav>
+                <a href="#concept" class="nav-link">コンセプト</a>
+                <a href="#representative" class="nav-link">代表スタイリスト</a>
+                <a href="#strengths" class="nav-link">当店の強み</a>
+                <a href="#menu" class="nav-link">メニュー・料金</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="#access" class="nav-link">アクセス</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+            <div class="sidebar-cta">
+                <a href="https://beauty.hotpepper.jp/slnH000034897/" target="_blank" class="btn btn-primary" style="width:100%">Hot Pepperで予約</a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            
+            <!-- HERO -->
+            <section class="section hero" id="top">
+                <div class="container">
+                    <div class="hero-grid">
+                        <div class="hero-text">
+                            <h1>Euphoria<br><span style="font-size: 0.75em;">池袋東口駅前店</span></h1>
+                            <span class="hero-catch">透明感カラー × レイヤーカット</span>
+                            <p class="hero-sub">やりすぎないのに、ちゃんと可愛い。<br><span style="font-size:0.9em; color:var(--color-text-muted);">池袋駅 東口 徒歩4分 / Hot Pepper予約可</span></p>
+                            
+                            <div class="hero-actions">
+                                <a href="https://beauty.hotpepper.jp/slnH000034897/" target="_blank" class="btn btn-primary">Hot Pepperで予約する</a>
+                                <a href="https://maps.app.goo.gl/EqVkKMo5yFKjhUbN6" target="_blank" class="btn btn-outline">Googleマップ</a>
+                            </div>
+                        </div>
+                        
+                        <div class="hero-cards-wrapper">
+                            <div class="hero-gallery">
+                                <div class="hero-gallery-item scroll-fade">
+                                    <img src="assets/style1.jpg" alt="レイヤーカットスタイル" loading="lazy">
+                                </div>
+                                <div class="hero-gallery-item scroll-fade">
+                                    <img src="assets/style2.jpg" alt="透明感カラースタイル" loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONCEPT -->
+            <section class="section" id="concept">
+                <div class="container">
+                    <div class="section-header scroll-fade">
+                        <h2 class="section-title">Concept</h2>
+                    </div>
+                    <div class="concept-text scroll-fade">
+                        <p>
+                            鏡を見るのが楽しくなる、そんな毎日をあなたに。<br>
+                            Euphoria池袋東口駅前店は、飾らない美しさを引き出すサロンです。
+                        </p>
+                        <p>
+                            「自分に似合うスタイルがわからない」<br>
+                            「髪の赤みや重さが気になる」
+                        </p>
+                        <p>
+                            そんなお悩みに、透明感のあるカラーと計算されたカットで応えます。<br>
+                            落ち着いた空間で、丁寧なカウンセリングとともに。<br>
+                            あなたの「なりたい」を形にします。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REPRESENTATIVE -->
+            <section class="section" id="representative">
+                <div class="container">
+                    <div class="section-header scroll-fade">
+                        <h2 class="section-title">Representative</h2>
+                    </div>
+                    <div class="rep-container scroll-fade">
+                        <div class="rep-image-wrapper">
+                            <div class="rep-placeholder">PHOTO</div>
+                            <img src="assets/ryotaro.jpg" alt="Ryotaro" class="rep-img-content" onerror="this.style.display='none'">
+                        </div>
+                        <div class="rep-info">
+                            <h3>Ryotaro</h3>
+                            <div class="rep-meta">
+                                <span>スタイリスト歴：6年</span>
+                                <span>得意なイメージ：カジュアル・ストリート</span>
+                            </div>
+                            <p style="margin-top: 1rem;">
+                                ダメージを抑えたダメージレスカラー、顔まわりカット、巻かなくても可愛いレイヤーカットに圧倒的自信があります！1人1人の骨格を見て似合うヘアスタイルを提案し、人生で1番可愛い髪型をご提供します！
+                            </p>
+                            <div class="rep-tags">
+                                <span class="tag-chip">レイヤーカット</span>
+                                <span class="tag-chip">顔まわりカット</span>
+                                <span class="tag-chip">ダメージレスカラー</span>
+                            </div>
+                            <a href="https://beauty.hotpepper.jp/slnH000034897/" target="_blank" class="btn btn-outline" style="min-width: 200px;">指名して予約する</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STRENGTHS -->
+            <section class="section" id="strengths" style="background-color: var(--color-surface);">
+                <div class="container">
+                    <div class="section-header scroll-fade">
+                        <h2 class="section-title">Strengths</h2>
+                    </div>
+                    <div class="bento-grid">
+                        <div class="bento-card scroll-fade">
+                            <h3>赤みを抑えた透明感カラー</h3>
+                            <p>日本人特有の赤みを消し、柔らかい質感のベージュやグレージュを実現。</p>
+                        </div>
+                        <div class="bento-card scroll-fade">
+                            <h3>広がらないレイヤー</h3>
+                            <p>動きを出しながらもまとまりやすい、計算されたカット技術。</p>
+                        </div>
+                        <div class="bento-card scroll-fade">
+                            <h3>可愛い顔まわり</h3>
+                            <p>小顔効果を引き出し、結んでも可愛い後れ毛デザインを。</p>
+                        </div>
+                        <div class="bento-card scroll-fade bento-trust">
+                            <h3>担当実績100名以上</h3>
+                            <p>確かな技術と経験で、安心してお任せいただけます。</p>
+                        </div>
+                        <div class="bento-card scroll-fade">
+                            <h3>丁寧なカウンセリング</h3>
+                            <p>お悩みやライフスタイルに寄り添い、ベストな提案をいたします。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MENU -->
+            <section class="section" id="menu">
+                <div class="container">
+                    <div class="section-header scroll-fade">
+                        <h2 class="section-title">Menu & Price</h2>
+                    </div>
+                    
+                    <div class="menu-list scroll-fade">
+                        <!-- Cut -->
+                        <div class="mb-2">
+                            <h3 class="menu-category">カット</h3>
+                            <div class="menu-item">
+                                <div class="menu-badges">
+                                    <span class="badge badge-outline">初めての方におすすめ</span>
+                                </div>
+                                <div class="menu-header">
+                                    <span class="menu-name">カット</span>
+                                    <span class="menu-price">¥5,500</span>
+                                </div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-header">
+                                    <span class="menu-name">カット＋マイクロバブル</span>
+                                    <span class="menu-price">¥6,600</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Color -->
+                        <div class="mb-2">
+                            <h3 class="menu-category">カラー</h3>
+                            <div class="menu-item">
+                                <div class="menu-badges">
+                                    <span class="badge badge-dark">人気No.1</span>
+                                    <span class="badge badge-outline">初めての方におすすめ</span>
+                                </div>
+                                <div class="menu-header">
+                                    <span class="menu-name">カット＋カラー</span>
+                                    <span class="menu-price">¥14,300</span>
+                                </div>
+                                <span class="menu-note">指名率が高い定番メニュー ※ロング料金なし</span>
+                            </div>
+                            
+                            <div class="menu-item">
+                                <div class="menu-badges">
+                                    <span class="badge badge-outline">初めての方におすすめ</span>
+                                </div>
+                                <div class="menu-header">
+                                    <span class="menu-name">カット＋イルミナカラー</span>
+                                    <span class="menu-price">¥16,500</span>
+                                </div>
+                                <span class="menu-note">指名率が高い定番メニュー ※ロング料金なし</span>
+                            </div>
+
+                            <div class="menu-item">
+                                <div class="menu-header">
+                                    <span class="menu-name">カラー</span>
+                                    <span class="menu-price">¥8,800</span>
+                                </div>
+                                <span class="menu-note">※カットなしの場合は別途 +¥1,100</span>
+                            </div>
+
+                            <div class="menu-item">
+                                <div class="menu-header">
+                                    <span class="menu-name">イルミナカラー</span>
+                                    <span class="menu-price">¥11,000</span>
+                                </div>
+                                <span class="menu-note">※カットなしの場合は別途 +¥1,100</span>
+                            </div>
+
+                            <div class="menu-item">
+                                <div class="menu-header">
+                                    <span class="menu-name">リタッチカラー</span>
+                                    <span class="menu-price">¥6,600</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Straight -->
+                        <div>
+                            <h3 class="menu-category">ストレート・髪質改善</h3>
+                            <div class="menu-item">
+                                <div class="menu-header">
+                                    <span class="menu-name">カット＋縮毛矯正</span>
+                                    <span class="menu-price">¥18,700〜</span>
+                                </div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-header">
+                                    <span class="menu-name">カット＋ナチュラルストレート</span>
+                                    <span class="menu-price">¥17,600〜</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center" style="margin-top:3rem;">
+                        <p style="font-size:0.85rem; color:var(--color-text-sub); margin-bottom: 2rem;">
+                            ※迷った方は『人気No.1』または『初めての方におすすめ』メニューをお選びください。<br>
+                            その他のメニュー・詳細な料金はHot Pepperにてご確認ください。
+                        </p>
+                        <a href="https://beauty.hotpepper.jp/slnH000034897/coupon/CT00/" target="_blank" class="btn btn-primary" style="max-width: 400px;">Hot Pepperで全メニューを確認・予約する</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section class="section" id="faq" style="background-color: var(--color-surface);">
+                <div class="container">
+                    <div class="section-header scroll-fade">
+                        <h2 class="section-title">FAQ</h2>
+                    </div>
+                    <details class="scroll-fade">
+                        <summary>カラーの色持ちはどのくらいですか？</summary>
+                        <div class="faq-body">
+                            髪質や色味にもよりますが、約1ヶ月〜1.5ヶ月ほど楽しんでいただけます。洗浄力の優しいシャンプーを使っていただくことで、より長く色持ちします。
+                        </div>
+                    </details>
+                    <details class="scroll-fade">
+                        <summary>どれくらいの頻度で通えばいいですか？</summary>
+                        <div class="faq-body">
+                            美しい状態を保つためには、1.5ヶ月〜2ヶ月に1回のご来店をおすすめしています。前髪カットのみのメンテナンスも歓迎です。
+                        </div>
+                    </details>
+                    <details class="scroll-fade">
+                        <summary>スタイリングは簡単ですか？</summary>
+                        <div class="faq-body">
+                            はい、ご自身でも再現しやすいようにカットいたします。サロンでの仕上がりを自宅でも再現できるよう、乾かし方からコテの使い方まで丁寧にレクチャーいたします。
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <!-- ACCESS -->
+            <section class="section" id="access">
+                <div class="container">
+                    <div class="section-header scroll-fade">
+                        <h2 class="section-title">Access</h2>
+                    </div>
+                    <div class="access-card scroll-fade">
+                        <div class="access-info">
+                            <div class="access-row">
+                                <span class="access-label">住所</span>
+                                <span class="access-val">東京都豊島区南池袋２－１７－８　ブルーム南池袋２F</span>
+                            </div>
+                            <div class="access-row">
+                                <span class="access-label">アクセス</span>
+                                <span class="access-val">池袋駅 東口 徒歩4分</span>
+                            </div>
+                        </div>
+                        <div class="access-actions">
+                            <a href="https://beauty.hotpepper.jp/slnH000034897/" target="_blank" class="btn btn-primary">Hot Pepperで予約する</a>
+                            <a href="https://maps.app.goo.gl/EqVkKMo5yFKjhUbN6" target="_blank" class="btn btn-outline">Googleマップで開く</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT -->
+            <section class="section contact-section" id="contact">
+                <div class="container">
+                    <div class="contact-content">
+                        <h2 class="section-title">Contact</h2>
+                        <p style="margin-top: 1rem;">
+                            ご質問等は下記メールアドレスまでお問い合わせください。<br>
+                            ご予約はHot Pepper Beautyがスムーズです。
+                        </p>
+                        <a href="mailto:wada19970411@gmail.com" class="email-link">wada19970411@gmail.com</a>
+                        <a href="https://beauty.hotpepper.jp/slnH000034897/" target="_blank" class="btn btn-primary" style="max-width: 300px; margin: 0 auto;">Hot Pepperで予約する</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <div class="footer-inner">
+                    <p style="color:#FFF; font-weight:700;">株式会社Euphoria</p>
+                    <p>wada19970411@gmail.com</p>
+                    <p>&copy; Euphoria Ikebukuro East. All Rights Reserved.</p>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+<script type="module" src="/index.tsx"></script>
+    <script>
+        // Scroll-triggered fade-in animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with scroll-fade class
+        document.addEventListener('DOMContentLoaded', () => {
+            const fadeElements = document.querySelectorAll('.scroll-fade');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
